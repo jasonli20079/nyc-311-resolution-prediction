@@ -1,0 +1,10 @@
+step,reason,rows_before,rows_removed,rows_after
+Missing request ID,unique_key empty or not a number,35100,0,35100
+Duplicate request ID,same unique_key appeared more than once (first copy kept),35100,0,35100
+Status not Closed,only completed complaints are studied,35100,0,35100
+Missing/invalid created_date,submission time missing or unreadable,35100,0,35100
+Missing/invalid closed_date,"closing time missing or unreadable, so no resolution time",35100,176,34924
+created_date outside 2024-2025,outside the study period,34924,0,34924
+closed_date before created_date,impossible negative resolution time,34924,0,34924
+closed_date in the future,closing time later than the cleaning date,34924,0,34924
+Missing complaint_type or agency,needed for the database and the model,34924,0,34924

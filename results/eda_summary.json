@@ -1,0 +1,19 @@
+{
+  "n_requests": 34924,
+  "date_range": [
+    "2024-01-01 00:14:34",
+    "2025-12-31 23:54:41"
+  ],
+  "mean_hours": 281.26,
+  "median_hours": 7.31,
+  "std_hours": 1090.02,
+  "p25_hours": 1.01,
+  "p75_hours": 74.66,
+  "p90_hours": 478.0,
+  "max_hours": 22678.35,
+  "n_over_72h": 8956,
+  "pct_over_72h": 25.64,
+  "pct_closed_within_24h": 61.2,
+  "n_complaint_types": 160,
+  "n_agencies": 15
+}

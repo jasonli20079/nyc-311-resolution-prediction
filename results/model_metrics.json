@@ -1,0 +1,75 @@
+{
+  "split": {
+    "n_train": 27939,
+    "n_test": 6985,
+    "train_period": [
+      "2024-01-01 00:14:34",
+      "2025-08-16 01:26:09"
+    ],
+    "test_period": [
+      "2025-08-16 04:13:12",
+      "2025-12-31 23:54:41"
+    ],
+    "train_pct_over_72h": 26.06,
+    "test_pct_over_72h": 23.99
+  },
+  "metrics": [
+    {
+      "model": "Majority-class baseline",
+      "accuracy": 0.7601,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": null
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.8996,
+      "precision": 0.791,
+      "recall": 0.7906,
+      "f1": 0.7908,
+      "roc_auc": 0.9508
+    }
+  ],
+  "metrics_non_nypd": [
+    {
+      "model": "Majority-class baseline (non-NYPD test rows)",
+      "accuracy": 0.536,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "roc_auc": null
+    },
+    {
+      "model": "Logistic Regression (non-NYPD test rows)",
+      "accuracy": 0.8061,
+      "precision": 0.791,
+      "recall": 0.791,
+      "f1": 0.791,
+      "roc_auc": 0.8659
+    }
+  ],
+  "baseline_predicts_class": 0,
+  "confusion_matrices_[[TN,FP],[FN,TP]]": {
+    "Majority-class baseline": [
+      [
+        5309,
+        0
+      ],
+      [
+        1676,
+        0
+      ]
+    ],
+    "Logistic Regression": [
+      [
+        4959,
+        350
+      ],
+      [
+        351,
+        1325
+      ]
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+Aggregate  (cost=1085.45..1085.46 rows=1 width=16) (actual time=3.629..3.631 rows=1 loops=1)
+  ->  Hash Join  (cost=4.01..1084.35 rows=218 width=8) (actual time=0.019..3.606 rows=361 loops=1)
+        Hash Cond: (sr.complaint_type_id = ct.complaint_type_id)
+        ->  Seq Scan on service_requests sr  (cost=0.00..986.24 rows=34924 width=12) (actual time=0.002..1.867 rows=34924 loops=1)
+        ->  Hash  (cost=4.00..4.00 rows=1 width=4) (actual time=0.009..0.010 rows=1 loops=1)
+              Buckets: 1024  Batches: 1  Memory Usage: 9kB
+              ->  Seq Scan on complaint_types ct  (cost=0.00..4.00 rows=1 width=4) (actual time=0.006..0.008 rows=1 loops=1)
+                    Filter: ((complaint_type)::text = 'Rodent'::text)
+                    Rows Removed by Filter: 159
+Planning Time: 0.086 ms
+Execution Time: 3.647 ms

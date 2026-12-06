@@ -1,0 +1,6 @@
+borough,complaint_type,n_requests,median_hours
+QUEENS,Building/Use,39,3587.98
+MANHATTAN,For Hire Vehicle Complaint,50,2305.76
+BROOKLYN,Maintenance or Facility,45,823.40
+BRONX,GENERAL,54,604.93
+STATEN ISLAND,Missed Collection,31,72.82
