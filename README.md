@@ -1,6 +1,6 @@
 # Predicting NYC 311 Complaint Resolution Times
 
-**Rutgers CS 210 – Data Management in Data Science · Individual Project**
+**Rutgers CS 210 – Data Management in Data Science Project**
 
 When someone files a 311 complaint in New York City, can we predict **at the
 moment it is submitted** whether it will take **more than 72 hours** to be
