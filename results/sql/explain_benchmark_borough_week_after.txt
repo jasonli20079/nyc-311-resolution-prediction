@@ -1,0 +1,8 @@
+Aggregate  (cost=212.14..212.15 rows=1 width=16) (actual time=0.018..0.018 rows=1 loops=1)
+  ->  Bitmap Heap Scan on service_requests  (cost=5.20..211.79 rows=71 width=8) (actual time=0.006..0.012 rows=74 loops=1)
+        Recheck Cond: (((borough)::text = 'BRONX'::text) AND (created_date >= '2025-03-01 00:00:00'::timestamp without time zone) AND (created_date < '2025-03-08 00:00:00'::timestamp without time zone))
+        Heap Blocks: exact=7
+        ->  Bitmap Index Scan on idx_requests_borough_created  (cost=0.00..5.18 rows=71 width=0) (actual time=0.005..0.005 rows=74 loops=1)
+              Index Cond: (((borough)::text = 'BRONX'::text) AND (created_date >= '2025-03-01 00:00:00'::timestamp without time zone) AND (created_date < '2025-03-08 00:00:00'::timestamp without time zone))
+Planning Time: 0.019 ms
+Execution Time: 0.024 ms

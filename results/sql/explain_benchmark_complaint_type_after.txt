@@ -1,0 +1,12 @@
+Aggregate  (cost=464.80..464.81 rows=1 width=16) (actual time=0.179..0.179 rows=1 loops=1)
+  ->  Nested Loop  (cost=6.01..463.70 rows=218 width=8) (actual time=0.034..0.160 rows=361 loops=1)
+        ->  Seq Scan on complaint_types ct  (cost=0.00..4.00 rows=1 width=4) (actual time=0.005..0.007 rows=1 loops=1)
+              Filter: ((complaint_type)::text = 'Rodent'::text)
+              Rows Removed by Filter: 159
+        ->  Bitmap Heap Scan on service_requests sr  (cost=6.01..457.48 rows=222 width=12) (actual time=0.028..0.121 rows=361 loops=1)
+              Recheck Cond: (complaint_type_id = ct.complaint_type_id)
+              Heap Blocks: exact=272
+              ->  Bitmap Index Scan on idx_requests_complaint_type  (cost=0.00..5.96 rows=222 width=0) (actual time=0.011..0.011 rows=361 loops=1)
+                    Index Cond: (complaint_type_id = ct.complaint_type_id)
+Planning Time: 0.069 ms
+Execution Time: 0.189 ms

@@ -1,0 +1,6 @@
+Aggregate  (cost=1248.51..1248.52 rows=1 width=16) (actual time=2.258..2.258 rows=1 loops=1)
+  ->  Seq Scan on service_requests  (cost=0.00..1248.17 rows=68 width=8) (actual time=1.104..2.249 rows=74 loops=1)
+        Filter: ((created_date >= '2025-03-01 00:00:00'::timestamp without time zone) AND (created_date < '2025-03-08 00:00:00'::timestamp without time zone) AND ((borough)::text = 'BRONX'::text))
+        Rows Removed by Filter: 34850
+Planning Time: 0.035 ms
+Execution Time: 2.269 ms
