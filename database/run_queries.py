@@ -7,7 +7,8 @@ Outputs
   results/sql/explain_<name>.txt    the full EXPLAIN ANALYZE plan for each benchmark
 
 Run from the project root (after database.setup_database):
-    python -m database.run_queries
+    python -m database.run_queries                    # queries + benchmark
+    python -m database.run_queries --skip-benchmark   # queries only
 """
 
 import json
@@ -93,17 +94,31 @@ def run_index_benchmark(conn, out_dir):
     return wide
 
 
-def main():
+def main(benchmark=True):
+    """Run the analysis queries, and (unless benchmark=False) the index benchmark.
+
+    The benchmark timings change slightly on every run and every computer, so
+    re-running it replaces results/index_benchmark.csv with new numbers. Use
+    `--skip-benchmark` to keep the saved benchmark results.
+    """
     config.ensure_dirs()
     out_dir = config.RESULTS_DIR / "sql"
     out_dir.mkdir(parents=True, exist_ok=True)
     conn = connect()
     try:
         run_analysis_queries(conn, out_dir)
-        run_index_benchmark(conn, out_dir)
+        if benchmark:
+            run_index_benchmark(conn, out_dir)
+        else:
+            print("\nIndex benchmark skipped (saved results in results/index_benchmark.csv kept).")
     finally:
         conn.close()
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run SQL analysis queries and index benchmark")
+    parser.add_argument("--skip-benchmark", action="store_true",
+                        help="run only the analysis queries; keep the saved benchmark timings")
+    main(benchmark=not parser.parse_args().skip_benchmark)

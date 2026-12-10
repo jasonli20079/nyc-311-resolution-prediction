@@ -1,0 +1,13 @@
+{
+  "cutoff_first_test_request": "2025-08-16 04:13:12",
+  "n_train": 27939,
+  "n_closed_by_cutoff": 27399,
+  "n_still_open_at_cutoff": 540,
+  "n_still_open_but_label_known_(>72h_elapsed)": 471,
+  "n_label_not_determinable_at_cutoff": 69,
+  "pct_label_not_determinable": 0.247,
+  "pct_over_72h_all_training_rows": 26.06,
+  "pct_over_72h_determinable_rows": 25.92,
+  "pct_over_72h_closed_by_cutoff_rows": 24.65,
+  "label_of_still_open_rows_pct_over_72h": 97.41
+}

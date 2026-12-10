@@ -5,6 +5,9 @@ data/processed/*
 !data/processed/.gitkeep
 *.csv.gz
 *.parquet
+# ...except the small compressed real-data snapshot used for the reported results
+!data/snapshot/
+!data/snapshot/*.csv.gz
 
 # Trained model files (re-create with modeling/train_model.py)
 models/

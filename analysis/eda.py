@@ -8,6 +8,8 @@ Reads the cleaned CSV and produces:
   figures/04_median_by_agency.png
   results/summary_statistics.csv
   results/eda_summary.json
+  results/eda_by_complaint_type.csv, eda_by_borough.csv, eda_by_agency.csv
+  results/eda_by_day_of_week.csv, eda_by_submission_hour.csv
 
 The EDA works directly from the cleaned CSV, so it runs even if PostgreSQL
 is not installed. The SQL queries in sql/03_analysis_queries.sql compute
@@ -164,11 +166,25 @@ def main():
     borough_stats = group_stats(df, "borough")
     agency_stats = group_stats(df, "agency")
 
+    # Day of week and submission hour, with the share of NYPD requests,
+    # because NYPD's share explains much of the variation (see docs/results.md).
+    df["is_nypd"] = (df["agency"] == "NYPD").astype(int)
+    day_stats = group_stats(df, "day_of_week")
+    day_stats.insert(0, "day_name", ["Monday", "Tuesday", "Wednesday", "Thursday",
+                                     "Friday", "Saturday", "Sunday"])
+    day_stats["pct_nypd"] = (100 * df.groupby("day_of_week")["is_nypd"].mean()).round(2)
+    day_stats["pct_over_72h_non_nypd"] = (
+        100 * df[df["agency"] != "NYPD"].groupby("day_of_week")[config.TARGET].mean()).round(2)
+    hour_stats = group_stats(df, "submission_hour")
+    hour_stats["pct_nypd"] = (100 * df.groupby("submission_hour")["is_nypd"].mean()).round(2)
+
     # Save tables
     df["resolution_hours"].describe().round(2).to_csv(config.RESULTS_DIR / "summary_statistics.csv")
     type_stats.sort_values("n_requests", ascending=False).to_csv(config.RESULTS_DIR / "eda_by_complaint_type.csv")
     borough_stats.to_csv(config.RESULTS_DIR / "eda_by_borough.csv")
     agency_stats.sort_values("n_requests", ascending=False).to_csv(config.RESULTS_DIR / "eda_by_agency.csv")
+    day_stats.to_csv(config.RESULTS_DIR / "eda_by_day_of_week.csv")
+    hour_stats.to_csv(config.RESULTS_DIR / "eda_by_submission_hour.csv")
     (config.RESULTS_DIR / "eda_summary.json").write_text(json.dumps(summary, indent=2))
 
     # Save figures
