@@ -1,0 +1,20 @@
+{
+  "Logistic Regression": {
+    "n_test": 6985,
+    "false_positives": 350,
+    "false_negatives": 351,
+    "n_complaint_types_in_test": 126,
+    "n_types_with_one_prediction_for_all_requests": 100,
+    "pct_test_requests_in_such_types": 88.43,
+    "pct_of_errors_in_such_types": 62.05
+  },
+  "Random Forest": {
+    "n_test": 6985,
+    "false_positives": 331,
+    "false_negatives": 395,
+    "n_complaint_types_in_test": 126,
+    "n_types_with_one_prediction_for_all_requests": 108,
+    "pct_test_requests_in_such_types": 90.28,
+    "pct_of_errors_in_such_types": 66.25
+  }
+}

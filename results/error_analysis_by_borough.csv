@@ -1,0 +1,13 @@
+model,borough,n,actual_over_72h,predicted_over_72h,true_positives,false_positives,false_negatives,pct_actual_over_72h,fp_rate,fn_rate,error_rate,accuracy,small_sample
+Logistic Regression,BROOKLYN,2023,525,545,417,128,108,25.9516,0.0854,0.2057,0.1167,0.8833,False
+Logistic Regression,BRONX,1670,376,379,323,56,53,22.515,0.0433,0.141,0.0653,0.9347,False
+Logistic Regression,QUEENS,1653,325,303,233,70,92,19.6612,0.0527,0.2831,0.098,0.902,False
+Logistic Regression,MANHATTAN,1356,379,375,303,72,76,27.9499,0.0737,0.2005,0.1091,0.8909,False
+Logistic Regression,STATEN ISLAND,282,71,72,49,23,22,25.1773,0.109,0.3099,0.1596,0.8404,False
+Logistic Regression,UNSPECIFIED,1,0,1,0,1,0,0.0,1.0,,1.0,0.0,True
+Random Forest,BROOKLYN,2023,525,499,387,112,138,25.9516,0.0748,0.2629,0.1236,0.8764,False
+Random Forest,BRONX,1670,376,388,324,64,52,22.515,0.0495,0.1383,0.0695,0.9305,False
+Random Forest,QUEENS,1653,325,300,233,67,92,19.6612,0.0505,0.2831,0.0962,0.9038,False
+Random Forest,MANHATTAN,1356,379,353,287,66,92,27.9499,0.0676,0.2427,0.1165,0.8835,False
+Random Forest,STATEN ISLAND,282,71,72,50,22,21,25.1773,0.1043,0.2958,0.1525,0.8475,False
+Random Forest,UNSPECIFIED,1,0,0,0,0,0,0.0,0.0,,0.0,1.0,True

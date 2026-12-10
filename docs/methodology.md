@@ -78,20 +78,36 @@ second, which lets PostgreSQL jump straight to the matching rows.
 
 ## 4. Machine learning
 
+* **Research question:** can information available when a complaint is
+  submitted predict whether its *administrative closure* (`closed_date`) will
+  take more than 72 hours?
 * **Features (all known at submission time):** `complaint_type`, `agency`,
   `borough`, `submission_hour`, `day_of_week`.
 * **Not used:** `closed_date`, `resolution_hours`, or anything else recorded after
-  the complaint was submitted (that would be data leakage).
+  the complaint was submitted (that would be data leakage). A unit test checks this.
 * **Split:** requests are sorted by `created_date`; the earliest 80% are the
   training set and the latest 20% the test set. This imitates real use: the model
   is trained on the past and judged on the future.
-* **Pipeline:** `ColumnTransformer(OneHotEncoder)` -> `LogisticRegression`.
-  Because the encoder is inside the pipeline, it learns its categories from the
-  training data only. Categories seen fewer than 10 times in training, and
-  categories that appear only in the test set, are put in one "infrequent" group.
-  Hour and weekday are one-hot encoded too, since their effect is not linear.
-* **Baseline:** `DummyClassifier(strategy="most_frequent")` always predicts the
-  class that was most common in training.
+* **Validation set:** whenever a setting has to be chosen (Random Forest
+  settings, decision threshold), the training period is split again in time:
+  the first 80% of training rows fit the candidates and the last 20%
+  (2025-04-24 → 2025-08-16) score them. The chosen setting is then refit on all
+  training rows. The test set is used only once, for the final scores.
+* **Pipeline:** `ColumnTransformer(OneHotEncoder)` -> classifier. Because the
+  encoder is inside the pipeline, it learns its categories from the training
+  data only. Categories seen fewer than 10 times in training, and categories
+  that appear only in the test set, are put in one "infrequent" group. Hour and
+  weekday are one-hot encoded too, since their effect is not linear. The shared
+  code is in `modeling/common.py`.
+* **Models:**
+  * **Baseline:** `DummyClassifier(strategy="most_frequent")` always predicts the
+    class that was most common in training.
+  * **Logistic Regression:** `LogisticRegression(max_iter=2000)`, otherwise default
+    settings (L2 regularisation, C = 1).
+  * **Random Forest:** `RandomForestClassifier(n_estimators=300, max_features="sqrt",
+    random_state=42)`. `min_samples_leaf` ∈ {1, 5, 20} and `max_depth` ∈ {None, 20}
+    were compared on the validation set by ROC AUC; the best was
+    `min_samples_leaf=5`, `max_depth=None`.
 
 ### How Logistic Regression makes a prediction
 
@@ -103,21 +119,60 @@ probability is at least 0.5 the model predicts "more than 72 hours".
 A positive coefficient raises the odds of a long resolution; `exp(coefficient)`
 is the factor by which the odds are multiplied (`results/top_coefficients.csv`).
 
+### How the Random Forest makes a prediction
+
+The forest is 300 decision trees. Each tree is trained on a bootstrap sample of
+the training rows and, at every split, looks at a random subset of the one-hot
+columns (`sqrt` of their number). A tree asks yes/no questions such as
+"agency = NYPD?" and "complaint type = PLUMBING?" until it reaches a leaf with
+at least 5 training requests. The forest's probability is the average of the
+trees' leaf proportions. Unlike Logistic Regression, a tree can represent
+combinations of features.
+
 ### Metrics (positive class = more than 72 hours)
 
 * **Accuracy** – share of all test complaints predicted correctly.
 * **Precision** – of the complaints predicted to take > 72 h, how many really did.
 * **Recall** – of the complaints that really took > 72 h, how many were caught.
 * **F1** – harmonic mean of precision and recall.
-* **ROC AUC** (extra) – how well the predicted probabilities rank slow complaints
-  above fast ones (0.5 = random guessing).
+* **ROC AUC** – how well the predicted probabilities rank slow complaints
+  above fast ones (0.5 = random guessing). It doesn't depend on the threshold.
+* **Average precision** – area under the precision-recall curve (shown in figure 09).
 
-## 5. Reproducibility
+## 5. Additional analyses
 
-* All settings (dates, sample size, threshold, split fraction) are in `config.py`.
-* `python run_pipeline.py` re-runs everything in order.
-* The NYC dataset is updated continuously, so a download on a different day can
-  differ slightly (for example, records corrected by the city). The exact numbers
-  reported in `results.md` come from the download made for this submission.
-* `tests/smoke_test.sh` runs the whole pipeline on a small *fake* dataset in a
-  temporary folder to check that the code works; its numbers are meaningless.
+* **Feature ablation** (`modeling/ablation.py`): both models retrained on six
+  feature sets (agency only; complaint type only; borough + time; all except
+  agency; all except complaint type; all features) and scored on the same test set.
+* **Error analysis** (`modeling/error_analysis.py`): using the saved test-set
+  predictions, false positives and false negatives are counted per agency, per
+  borough and for the 15 most common complaint types, with sample sizes and
+  FP/FN/error rates. Groups with fewer than 30 test requests are flagged as
+  small samples. It also measures how often a model gives every request of a
+  complaint type the same prediction.
+* **Sensitivity analysis** (`modeling/sensitivity.py`), with the 72-hour target unchanged:
+  * removing zero-hour closures, and removing closures longer than one year
+    (original model on the reduced test set, and retrained model on the same set);
+  * choosing the decision threshold that maximises F1 on the validation set and
+    applying it once to the test set;
+  * label availability: at the first test submission time (the cutoff), a
+    training label is *determinable* if the request was already closed or if
+    72 hours had already passed. Models are retrained on determinable rows
+    only, and (naively) on rows already closed by the cutoff.
+
+## 6. Reproducibility
+
+* All settings (dates, sample, threshold, split fractions, Random Forest grid,
+  random seed) are in `config.py` and `modeling/common.py`.
+* The raw download used for all reported results is committed as
+  `data/snapshot/nyc311_raw_2026-12-06.csv.gz`; `restore_snapshot.py` verifies
+  its SHA-256 checksum.
+* `python run_pipeline.py --use-snapshot --skip-benchmark` re-runs everything in
+  order and reproduces every committed result file byte-for-byte (index-benchmark
+  timings are kept, because timings vary by run and computer).
+* The NYC dataset is updated continuously, so a *fresh* download can differ
+  slightly (for example, records corrected by the city).
+* Tests: `python -m pytest -q` (unit tests), `bash tests/smoke_test.sh` (whole
+  pipeline on a small *fake* dataset in a temporary folder; its numbers are
+  meaningless), and `python -m tests.check_database_reproducibility` (database
+  rebuilt twice and compared with the committed results).

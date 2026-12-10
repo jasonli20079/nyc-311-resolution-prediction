@@ -1,0 +1,31 @@
+model,complaint_type,n,actual_over_72h,predicted_over_72h,true_positives,false_positives,false_negatives,pct_actual_over_72h,fp_rate,fn_rate,error_rate,accuracy,small_sample
+Logistic Regression,Illegal Parking,1090,1,0,0,0,1,0.0917,0.0,1.0,0.0009,0.9991,False
+Logistic Regression,Noise - Residential,1044,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Logistic Regression,HEAT/HOT WATER,755,86,0,0,0,86,11.3907,0.0,1.0,0.1139,0.8861,False
+Logistic Regression,Blocked Driveway,343,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Logistic Regression,Noise - Street/Sidewalk,301,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Logistic Regression,UNSANITARY CONDITION,236,207,236,207,29,0,87.7119,1.0,0.0,0.1229,0.8771,False
+Logistic Regression,PLUMBING,159,126,159,126,33,0,79.2453,1.0,0.0,0.2075,0.7925,False
+Logistic Regression,Noise - Commercial,133,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Logistic Regression,PAINT/PLASTER,120,90,120,90,30,0,75.0,1.0,0.0,0.25,0.75,False
+Logistic Regression,Noise,117,58,44,34,10,24,49.5726,0.1695,0.4138,0.2906,0.7094,False
+Logistic Regression,Abandoned Vehicle,113,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Logistic Regression,Dirty Condition,110,13,0,0,0,13,11.8182,0.0,1.0,0.1182,0.8818,False
+Logistic Regression,Noise - Vehicle,94,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Logistic Regression,Street Condition,93,24,0,0,0,24,25.8065,0.0,1.0,0.2581,0.7419,False
+Logistic Regression,Encampment,85,19,5,4,1,15,22.3529,0.0152,0.7895,0.1882,0.8118,False
+Random Forest,Illegal Parking,1090,1,0,0,0,1,0.0917,0.0,1.0,0.0009,0.9991,False
+Random Forest,Noise - Residential,1044,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Random Forest,HEAT/HOT WATER,755,86,0,0,0,86,11.3907,0.0,1.0,0.1139,0.8861,False
+Random Forest,Blocked Driveway,343,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Random Forest,Noise - Street/Sidewalk,301,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Random Forest,UNSANITARY CONDITION,236,207,236,207,29,0,87.7119,1.0,0.0,0.1229,0.8771,False
+Random Forest,PLUMBING,159,126,159,126,33,0,79.2453,1.0,0.0,0.2075,0.7925,False
+Random Forest,Noise - Commercial,133,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Random Forest,PAINT/PLASTER,120,90,120,90,30,0,75.0,1.0,0.0,0.25,0.75,False
+Random Forest,Noise,117,58,24,21,3,37,49.5726,0.0508,0.6379,0.3419,0.6581,False
+Random Forest,Abandoned Vehicle,113,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Random Forest,Dirty Condition,110,13,0,0,0,13,11.8182,0.0,1.0,0.1182,0.8818,False
+Random Forest,Noise - Vehicle,94,0,0,0,0,0,0.0,0.0,,0.0,1.0,False
+Random Forest,Street Condition,93,24,6,3,3,21,25.8065,0.0435,0.875,0.2581,0.7419,False
+Random Forest,Encampment,85,19,1,1,0,18,22.3529,0.0,0.9474,0.2118,0.7882,False

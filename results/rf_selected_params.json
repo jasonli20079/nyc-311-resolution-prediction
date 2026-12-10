@@ -1,0 +1,11 @@
+{
+  "min_samples_leaf": 5,
+  "max_depth": null,
+  "validation_roc_auc": 0.9531,
+  "n_sub_train": 22351,
+  "n_validation": 5588,
+  "validation_period": [
+    "2025-04-24 09:47:00",
+    "2025-08-16 01:26:09"
+  ]
+}

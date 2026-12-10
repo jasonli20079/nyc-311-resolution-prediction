@@ -1,0 +1,13 @@
+feature_set,model,features,n_one_hot_columns,accuracy,precision,recall,f1,roc_auc,pct_predicted_over_72h
+Agency only,Logistic Regression,agency,14,0.7834,0.539,0.6724,0.5984,0.8617,29.94
+Agency only,Random Forest,agency,14,0.7834,0.539,0.6724,0.5984,0.8615,29.94
+Complaint type only,Logistic Regression,complaint_type,107,0.8923,0.7757,0.7757,0.7757,0.9467,23.99
+Complaint type only,Random Forest,complaint_type,107,0.8925,0.7751,0.7774,0.7763,0.9469,24.07
+Borough + time,Logistic Regression,"borough, submission_hour, day_of_week",37,0.7601,0.0,0.0,0.0,0.6645,0.0
+Borough + time,Random Forest,"borough, submission_hour, day_of_week",37,0.7542,0.3801,0.0388,0.0704,0.65,2.45
+All except agency,Logistic Regression,"complaint_type, borough, submission_hour, day_of_week",144,0.8991,0.7895,0.79,0.7897,0.9486,24.01
+All except agency,Random Forest,"complaint_type, borough, submission_hour, day_of_week",144,0.8931,0.7987,0.7411,0.7688,0.949,22.26
+All except complaint type,Logistic Regression,"agency, borough, submission_hour, day_of_week",51,0.8,0.5804,0.6008,0.5904,0.8736,24.84
+All except complaint type,Random Forest,"agency, borough, submission_hour, day_of_week",51,0.7984,0.5807,0.5752,0.5779,0.875,23.77
+All features,Logistic Regression,"complaint_type, agency, borough, submission_hour, day_of_week",158,0.8996,0.791,0.7906,0.7908,0.9508,23.98
+All features,Random Forest,"complaint_type, agency, borough, submission_hour, day_of_week",158,0.8961,0.7947,0.7643,0.7792,0.9519,23.08

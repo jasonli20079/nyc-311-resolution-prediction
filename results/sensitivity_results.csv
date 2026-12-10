@@ -1,0 +1,17 @@
+scenario,model,threshold,n_train,train_pct_over_72h,n_test,test_pct_over_72h,accuracy,precision,recall,f1,roc_auc
+Original (all rows),Logistic Regression,0.5,27939,26.06,6985,23.99,0.8996,0.791,0.7906,0.7908,0.9508
+Original (all rows),Random Forest,0.5,27939,26.06,6985,23.99,0.8961,0.7947,0.7643,0.7792,0.9519
+"Original model, test without zero-hour closures",Logistic Regression,0.5,27939,26.06,6903,24.28,0.9013,0.8006,0.7906,0.7956,0.9523
+Retrained without zero-hour closures,Logistic Regression,0.5,27439,26.53,6903,24.28,0.9015,0.7968,0.7977,0.7973,0.9523
+"Original model, test without zero-hour closures",Random Forest,0.5,27939,26.06,6903,24.28,0.8973,0.8031,0.7643,0.7832,0.9533
+Retrained without zero-hour closures,Random Forest,0.5,27439,26.53,6903,24.28,0.8974,0.7948,0.7786,0.7866,0.9532
+"Original model, test without closures > 1 year",Logistic Regression,0.5,27939,26.06,6979,23.93,0.8996,0.7903,0.7898,0.7901,0.9507
+Retrained without closures > 1 year,Logistic Regression,0.5,27821,25.74,6979,23.93,0.8998,0.7916,0.7892,0.7904,0.9508
+"Original model, test without closures > 1 year",Random Forest,0.5,27939,26.06,6979,23.93,0.896,0.7939,0.7635,0.7784,0.9518
+Retrained without closures > 1 year,Random Forest,0.5,27821,25.74,6979,23.93,0.8964,0.7958,0.7629,0.779,0.9522
+Threshold chosen on validation set,Logistic Regression,0.3,27939,26.06,6985,23.99,0.888,0.7166,0.8825,0.7909,0.9508
+Threshold chosen on validation set,Random Forest,0.41,27939,26.06,6985,23.99,0.8995,0.7658,0.8371,0.7999,0.9519
+Train only on labels determinable at cutoff,Logistic Regression,0.5,27870,25.92,6985,23.99,0.8998,0.7919,0.79,0.7909,0.9508
+Train only on requests closed by cutoff (naive),Logistic Regression,0.5,27399,24.65,6985,23.99,0.8986,0.7969,0.7751,0.7858,0.9506
+Train only on labels determinable at cutoff,Random Forest,0.5,27870,25.92,6985,23.99,0.8961,0.7954,0.7631,0.7789,0.9519
+Train only on requests closed by cutoff (naive),Random Forest,0.5,27399,24.65,6985,23.99,0.8948,0.7954,0.756,0.7752,0.952

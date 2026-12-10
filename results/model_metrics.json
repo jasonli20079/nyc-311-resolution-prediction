@@ -29,6 +29,14 @@
       "recall": 0.7906,
       "f1": 0.7908,
       "roc_auc": 0.9508
+    },
+    {
+      "model": "Random Forest",
+      "accuracy": 0.8961,
+      "precision": 0.7947,
+      "recall": 0.7643,
+      "f1": 0.7792,
+      "roc_auc": 0.9519
     }
   ],
   "metrics_non_nypd": [
@@ -47,9 +55,28 @@
       "recall": 0.791,
       "f1": 0.791,
       "roc_auc": 0.8659
+    },
+    {
+      "model": "Random Forest (non-NYPD test rows)",
+      "accuracy": 0.7992,
+      "precision": 0.7947,
+      "recall": 0.7648,
+      "f1": 0.7794,
+      "roc_auc": 0.8695
     }
   ],
   "baseline_predicts_class": 0,
+  "random_forest_settings": {
+    "min_samples_leaf": 5,
+    "max_depth": null,
+    "validation_roc_auc": 0.9531,
+    "n_sub_train": 22351,
+    "n_validation": 5588,
+    "validation_period": [
+      "2025-04-24 09:47:00",
+      "2025-08-16 01:26:09"
+    ]
+  },
   "confusion_matrices_[[TN,FP],[FN,TP]]": {
     "Majority-class baseline": [
       [
@@ -69,6 +96,16 @@
       [
         351,
         1325
+      ]
+    ],
+    "Random Forest": [
+      [
+        4978,
+        331
+      ],
+      [
+        395,
+        1281
       ]
     ]
   }
