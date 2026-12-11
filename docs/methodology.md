@@ -168,8 +168,9 @@ combinations of features.
   `data/snapshot/nyc311_raw_2026-12-06.csv.gz`; `restore_snapshot.py` verifies
   its SHA-256 checksum.
 * `python run_pipeline.py --use-snapshot --skip-benchmark` re-runs everything in
-  order and reproduces every committed result file byte-for-byte (index-benchmark
-  timings are kept, because timings vary by run and computer).
+  order and reproduces every committed number and table exactly (index-benchmark
+  timings are kept, because timings vary by run and computer). Chart images can
+  differ slightly in font between computers; the plotted values are the same.
 * The NYC dataset is updated continuously, so a *fresh* download can differ
   slightly (for example, records corrected by the city).
 * Tests: `python -m pytest -q` (unit tests), `bash tests/smoke_test.sh` (whole

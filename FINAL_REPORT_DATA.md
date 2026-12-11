@@ -8,7 +8,8 @@ This document collects everything needed to write the 6–8 page final report.
 **Every number comes from executing the project code on the real data
 snapshot**, and each section names the file it comes from. Running
 `python run_pipeline.py --use-snapshot --skip-benchmark` reproduces every
-result file byte-for-byte. Section 18 separates completed experiments from
+number and table exactly (chart images can differ slightly in font on other
+computers). Section 18 separates completed experiments from
 unsuccessful and proposed ones.
 
 ---
@@ -665,7 +666,10 @@ everything runs. Logistic Regression scores differ slightly under scikit-learn
 * `bash tests/smoke_test.sh` and `--skip-db`: passed. Uses **synthetic** data in a
   temporary folder; no synthetic output is in `results/` or `figures/`.
 * Database reproducibility check: PASSED.
-* Full pipeline from the snapshot: every committed result file reproduced byte-for-byte.
+* Full pipeline from the snapshot: every committed result file reproduced byte-for-byte
+  in the original environment (2026-12-10). From a fresh download of the repository
+  with a new virtual environment (2026-12-11), all numbers and tables matched exactly;
+  only the PNG charts differed (font) and the live benchmark timings.
 
 **Unsuccessful experiments (replaced, documented)**
 

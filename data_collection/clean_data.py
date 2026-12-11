@@ -127,7 +127,7 @@ def clean(raw, now=None):
 
     # Features known at the moment the complaint is submitted.
     df["submission_hour"] = df["created_date"].dt.hour
-    df["day_of_week"] = df["created_date"].dt.dayofweek          # 0 = Monday ... 6 = Sunday
+    df["day_of_week"] = df["created_date"].dt.day_of_week        # 0 = Monday ... 6 = Sunday
     df["day_name"] = df["created_date"].dt.day_name()
     df["created_month"] = df["created_date"].dt.to_period("M").astype(str)
 
@@ -203,6 +203,11 @@ def write_report(log, notes, clean_df):
 
 def main():
     config.ensure_dirs()
+    if not config.RAW_FILE.exists():
+        raise SystemExit(
+            f"Raw data not found: {config.RAW_FILE}\n"
+            "Get the data first:  python -m data_collection.restore_snapshot   (recommended)\n"
+            "                 or: python -m data_collection.download_data")
     print(f"Reading {config.RAW_FILE}")
     raw = pd.read_csv(config.RAW_FILE, dtype=str)
     print(f"Raw rows: {len(raw):,}\nCleaning steps:")
