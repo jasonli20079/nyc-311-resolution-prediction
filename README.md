@@ -12,6 +12,56 @@ them with SQL and Matplotlib, and compares three scikit-learn classifiers
 (majority-class baseline, Logistic Regression, Random Forest). It also
 includes a feature ablation, an error analysis, and a sensitivity analysis.
 
+## Quick start (about 5 minutes, no database needed)
+
+New to this? Follow these steps exactly. Every command is typed in a terminal
+(**Terminal** on macOS, **PowerShell** on Windows), one line at a time.
+
+1. **Check that Python is installed** (version 3.11 or newer). Type
+   `python3 --version` (macOS/Linux) or `py --version` (Windows). If you get an
+   error or a version older than 3.11, install Python from
+   [python.org/downloads](https://www.python.org/downloads/). On Windows, tick
+   **"Add python.exe to PATH"** in the installer.
+2. **Download the project.** Either:
+   * **No git needed:** on the [repository page](https://github.com/jasonli20079/nyc-311-resolution-prediction)
+     click the green **Code** button → **Download ZIP**, and unzip it. The folder
+     is called `nyc-311-resolution-prediction-main`.
+   * **With git:** `git clone https://github.com/jasonli20079/nyc-311-resolution-prediction.git`
+     (the folder is called `nyc-311-resolution-prediction`).
+3. **Open a terminal in the project folder** with `cd`, e.g.
+   `cd Downloads/nyc-311-resolution-prediction-main`. Run every later command
+   from this folder.
+4. **Create a virtual environment, install the libraries, and run:**
+
+   macOS / Linux:
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   python run_pipeline.py --use-snapshot --skip-db
+   ```
+
+   Windows (PowerShell):
+   ```powershell
+   py -m venv .venv
+   .venv\Scripts\Activate.ps1
+   pip install -r requirements.txt
+   python run_pipeline.py --use-snapshot --skip-db
+   ```
+
+   After activating, your prompt starts with `(.venv)`. The install takes about
+   a minute; the run takes about 1.5 minutes.
+5. **Look at the results:** the charts are in the `figures/` folder and the
+   tables in `results/`. `docs/results.md` explains them.
+
+This uses the saved real-data snapshot and skips the PostgreSQL part. To
+include the database, set up PostgreSQL (section 1 below) and run
+`python run_pipeline.py --use-snapshot` instead.
+
+**Next time** you open a new terminal, `cd` to the folder and activate the
+environment again (`source .venv/bin/activate` or `.venv\Scripts\Activate.ps1`)
+before running anything.
+
 ## Key results (real data snapshot downloaded 2026-12-06)
 
 * **34,924** closed requests from 2024–2025 after cleaning (35,100 downloaded, 176 removed).
@@ -92,29 +142,53 @@ nyc-311-resolution-prediction/
 ## 1. Setup
 
 You need **Python 3.11+** (tested on 3.11 and 3.13) and, for the database
-part, **PostgreSQL** (tested on version 16).
+part, **PostgreSQL** (tested on version 16). Tested on Linux; the commands for
+macOS and Windows below are the standard ones but were not run on those systems.
 
 ```bash
-git clone https://github.com/jasonli20079/nyc-311-resolution-prediction.git
+git clone https://github.com/jasonli20079/nyc-311-resolution-prediction.git   # or Download ZIP (see Quick start)
 cd nyc-311-resolution-prediction
 
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python3 -m venv .venv               # Windows: py -m venv .venv
+source .venv/bin/activate           # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-### PostgreSQL
+### PostgreSQL (only needed for the database steps)
 
-1. Install PostgreSQL (e.g. `brew install postgresql@16` on macOS, the
-   installer from postgresql.org on Windows, or `sudo apt install postgresql`
-   on Ubuntu) and make sure the server is running.
-2. Copy the settings template and enter your own password:
-   ```bash
-   cp .env.example .env
-   # edit .env: PGUSER, PGPASSWORD, etc.
-   ```
-   `.env` is git-ignored, so your password is never committed. The scripts
-   create the `nyc311` database automatically if it does not exist.
+**1. Install PostgreSQL and start it**
+
+| System | Install | Start / check |
+|---|---|---|
+| macOS (Homebrew) | `brew install postgresql@16` | `brew services start postgresql@16` |
+| Windows | Installer from [postgresql.org/download/windows](https://www.postgresql.org/download/windows/). It asks you to choose a password for the `postgres` user: **write it down**. Keep port 5432. | It starts automatically |
+| Ubuntu / Debian | `sudo apt install postgresql` | `sudo service postgresql start` |
+
+**2. Know your user name and password**
+
+* **Windows installer:** user `postgres`, with the password you chose during installation.
+* **macOS Homebrew:** user = your Mac login name (run `whoami` to see it), and no password.
+* **Ubuntu:** user `postgres`. Give it a password once:
+  `sudo -u postgres psql -c "ALTER USER postgres PASSWORD 'choose_a_password';"`
+
+**3. Put them in a `.env` file** in the project folder:
+
+```bash
+cp .env.example .env                # Windows: copy .env.example .env
+```
+
+Open `.env` in any text editor (e.g. VS Code or Notepad) and change two lines:
+
+```
+PGUSER=postgres
+PGPASSWORD=the_password_from_step_2
+```
+
+On macOS Homebrew use `PGUSER=` your login name and leave `PGPASSWORD=` empty.
+`.env` is git-ignored, so your password is never uploaded. You don't need to
+create a database: the scripts create `nyc311` automatically.
+
+**4. Run with the database:** `python run_pipeline.py --use-snapshot`
 
 ---
 
@@ -197,6 +271,42 @@ jupyter notebook notebooks/nyc311_end_to_end.ipynb
 The notebook restores the snapshot, runs every step and displays all tables and
 figures. It is committed **with its outputs from the real-data run**, so you can
 read the results on GitHub without running anything.
+
+---
+
+### What a successful run looks like
+
+The terminal prints each step as it runs, ending with `[done in … s]` for each:
+
+```
+1a. Restore the saved real-data snapshot      (prints "SHA-256 verified")
+1b. Clean data                                 (34,924 clean rows)
+2a. Create PostgreSQL tables and load data     (only without --skip-db)
+2b. SQL analysis queries and indexing benchmark
+3.  Exploratory data analysis
+4.  Train and compare models
+5a. Feature ablation
+5b. Error analysis
+5c. Sensitivity analysis
+```
+
+Afterwards `results/` and `figures/` contain freshly generated files. All
+numbers and tables match the committed ones exactly. The PNG charts can look
+slightly different (a different font on your computer), and benchmark timings
+will differ, because they are measured live.
+
+### Troubleshooting
+
+| You see | What it means / what to do |
+|---|---|
+| `python3: command not found` / `'py' is not recognized` | Python isn't installed or isn't on your PATH. Install it from python.org (Windows: tick "Add python.exe to PATH"), then open a new terminal. |
+| `ModuleNotFoundError: No module named 'matplotlib'` (or `pandas`, `sklearn`, …) | The virtual environment isn't active. Run `source .venv/bin/activate` (Windows: `.venv\Scripts\Activate.ps1`), then try again. If it still fails, run `pip install -r requirements.txt`. |
+| `ModuleNotFoundError: No module named 'config'` | You're inside a sub-folder. `cd` back to the main project folder and run commands from there (e.g. `python -m data_collection.clean_data`, not `python clean_data.py`). |
+| Windows: `running scripts is disabled on this system` | Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once in PowerShell, answer `Y`, then activate again. |
+| `Raw data not found: …nyc311_raw.csv` | Get the data first: `python -m data_collection.restore_snapshot`. |
+| `password authentication failed for user …` | `PGUSER`/`PGPASSWORD` in `.env` are wrong. Check them (section 1, step 2). |
+| `Connection refused … Is the server running` | PostgreSQL isn't running. Start it (section 1, step 1), or skip the database with `--skip-db`. |
+| `bash: command not found` when running a `.sh` file on Windows | The `.sh` helper scripts need Git Bash or WSL. Everything else is plain Python and doesn't need them. |
 
 ---
 
@@ -284,9 +394,11 @@ coefficients · 07 model comparison · 08 ROC curves · 09 precision-recall curv
 
 * All settings are in `config.py`; the Random Forest uses a fixed random seed (42).
 * Running `python run_pipeline.py --use-snapshot --skip-benchmark` reproduces
-  every committed file in `results/` and `figures/` byte-for-byte (verified with
-  the library versions listed in `requirements.txt`). With older scikit-learn
-  versions, model scores can differ in the third or fourth decimal place.
+  every number and table in `results/` exactly (verified from a fresh download
+  of the repository on 2026-12-11). The charts in `figures/` show the same
+  data, but the PNG files can differ slightly because the font depends on the
+  computer. With older scikit-learn versions, model scores can differ in the
+  third or fourth decimal place.
 * Query timings vary a little from run to run and from computer to computer;
   `--skip-benchmark` keeps the committed timings.
 * Credentials are never committed (`.env` is git-ignored).

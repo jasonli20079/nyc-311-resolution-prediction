@@ -5,7 +5,8 @@ pipeline on the real NYC Open Data download made on **2026-12-06** (files in
 `results/` and `figures/`). That download is saved in the repository as
 `data/snapshot/nyc311_raw_2026-12-06.csv.gz`, and
 `python run_pipeline.py --use-snapshot --skip-benchmark` reproduces every
-result file exactly. A fresh download may differ slightly because the city
+number and table exactly (chart images can differ slightly in font on other
+computers). A fresh download may differ slightly because the city
 keeps updating the dataset.
 
 The query-timing numbers in Section 3 change a little on every run; the ones
